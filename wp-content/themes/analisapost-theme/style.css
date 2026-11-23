@@ -3,11 +3,19 @@ Theme Name: AnalisaPost Theme
 Theme URI: https://analisapost.com
 Author: Redaksi AnalisaPost
 Author URI: https://analisapost.com
-Description: Tema Berita Modern AnalisaPost (Simple and Independent) dengan integrasi Google Ads (IAB Standard), MGID Native, dan Iklan Baris Interaktif WhatsApp.
-Version: 1.0.0
+Description: Tema Berita Modern AnalisaPost (Simple and Independent) dengan identitas 3 warna brand resmi: Biru (#0B4D9C), Merah (#DC2626), dan Hitam (#0F172A). Dilengkapi integrasi Google Ads (IAB Standard), MGID Native, dan Iklan Baris Interaktif WhatsApp.
+Version: 1.1.0
 License: GNU General Public License v2 or later
 Text Domain: analisapost
 */
+
+:root {
+  --brand-blue: #0B4D9C;
+  --brand-blue-hover: #093c7a;
+  --brand-red: #DC2626;
+  --brand-red-hover: #b91c1c;
+  --brand-dark: #0F172A;
+}
 
 /* Core Custom Overrides */
 body {
@@ -20,7 +28,20 @@ body {
   line-height: 1.35;
 }
 
-/* Ad Placeholders (when no script is inserted yet) */
+/* Brand Utility Classes */
+.bg-brand-blue { background-color: #0B4D9C; }
+.text-brand-blue { color: #0B4D9C; }
+.border-brand-blue { border-color: #0B4D9C; }
+.hover\:text-brand-blue:hover { color: #0B4D9C; }
+.hover\:bg-brand-blue:hover { background-color: #0B4D9C; }
+
+.bg-brand-red { background-color: #DC2626; }
+.text-brand-red { color: #DC2626; }
+.border-brand-red { border-color: #DC2626; }
+.hover\:text-brand-red:hover { color: #DC2626; }
+.hover\:bg-brand-red:hover { background-color: #DC2626; }
+
+/* Ad Placeholders */
 .ad-google {
   background: #FAFAFA;
   border: 1.5px dashed #4285F4;
@@ -34,4 +55,22 @@ body {
 .ad-baris {
   background: #F0FDF4;
   border: 1.5px solid #22C55E;
+}
+
+/* Slanted Banner Utilities */
+.slanted-badge {
+  transform: skewX(-12deg);
+}
+.slanted-badge > * {
+  transform: skewX(12deg);
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
 }

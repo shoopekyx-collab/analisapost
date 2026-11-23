@@ -15,15 +15,15 @@ $cat_id = ( $current_cat instanceof \WP_Term ) ? (int) $current_cat->term_id : 0
   <!-- Breadcrumb & Kategori Header -->
   <div class="mb-7 pb-4 border-b border-slate-200">
     <div class="flex items-center text-xs text-slate-400 space-x-2 mb-2 font-medium">
-      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-blue-600">Beranda</a>
+      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-[#0B4D9C] transition">Beranda</a>
       <span>›</span>
-      <span class="text-red-600 font-semibold"><?php single_cat_title(); ?></span>
+      <span class="text-[#DC2626] font-semibold"><?php single_cat_title(); ?></span>
     </div>
     
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <div class="flex items-center gap-3">
-          <span class="w-2.5 h-7 bg-red-600 rounded-sm"></span>
+          <span class="w-2.5 h-7 bg-[#DC2626] rounded-xs inline-block"></span>
           <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight uppercase">
             <?php single_cat_title(); ?>
           </h2>
@@ -93,7 +93,7 @@ $cat_id = ( $current_cat instanceof \WP_Term ) ? (int) $current_cat->term_id : 0
                 <?php else : ?>
                   <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <?php endif; ?>
-                <span class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded shadow-sm tracking-wide">
+                <span class="absolute top-3 left-3 bg-[#DC2626] text-white text-[10px] font-extrabold px-2.5 py-1 rounded shadow-sm tracking-wide">
                   SOROTAN UTAMA
                 </span>
               </div>
@@ -127,7 +127,7 @@ $cat_id = ( $current_cat instanceof \WP_Term ) ? (int) $current_cat->term_id : 0
           <div>
             <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200">
               <h4 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                <span class="w-1.5 h-4 bg-red-600 rounded-xs"></span>
+                <span class="w-1.5 h-4 bg-[#DC2626] rounded-xs"></span>
                 Daftar Liputan Terbaru
               </h4>
               <span class="text-xs text-slate-400">Diperbarui berkala</span>
@@ -142,13 +142,13 @@ $cat_id = ( $current_cat instanceof \WP_Term ) ? (int) $current_cat->term_id : 0
                     <?php else : ?>
                       <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     <?php endif; ?>
-                    <span class="absolute bottom-2 left-2 bg-slate-900/80 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded">
+                    <span class="absolute bottom-2 left-2 bg-[#DC2626] text-white text-[10px] font-bold px-2 py-0.5 rounded">
                       <?php single_cat_title(); ?>
                     </span>
                   </div>
                   <div class="p-4 flex-1 flex flex-col justify-between">
                     <a href="<?php the_permalink(); ?>">
-                      <h5 class="news-title font-bold text-sm text-slate-900 group-hover:text-blue-600 transition leading-snug">
+                      <h5 class="news-title font-bold text-sm text-slate-900 group-hover:text-[#0B4D9C] transition leading-snug">
                         <?php the_title(); ?>
                       </h5>
                     </a>
@@ -194,9 +194,9 @@ $cat_id = ( $current_cat instanceof \WP_Term ) ? (int) $current_cat->term_id : 0
                 </div>
                 <div class="flex flex-col justify-between flex-1">
                   <div>
-                    <span class="text-[10px] font-bold text-red-600 uppercase"><?php single_cat_title(); ?></span>
+                    <span class="text-[10px] font-bold text-[#DC2626] uppercase"><?php single_cat_title(); ?></span>
                     <a href="<?php the_permalink(); ?>">
-                      <h5 class="news-title font-bold text-slate-900 group-hover:text-blue-600 transition text-sm mt-0.5 leading-snug">
+                      <h5 class="news-title font-bold text-slate-900 group-hover:text-[#0B4D9C] transition text-sm mt-0.5 leading-snug">
                         <?php the_title(); ?>
                       </h5>
                     </a>

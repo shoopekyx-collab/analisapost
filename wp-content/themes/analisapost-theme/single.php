@@ -17,9 +17,9 @@ get_header();
 
     <!-- Breadcrumb -->
     <div class="flex items-center text-xs text-slate-400 space-x-2 mb-4 font-medium">
-      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-blue-600">Beranda</a>
+      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-[#0B4D9C] transition">Beranda</a>
       <span>›</span>
-      <a href="<?php echo esc_url( $cat_link ); ?>" class="hover:text-blue-600"><?php echo esc_html( $cat_name ); ?></a>
+      <a href="<?php echo esc_url( $cat_link ); ?>" class="hover:text-[#0B4D9C] transition"><?php echo esc_html( $cat_name ); ?></a>
       <span>›</span>
       <span class="text-slate-600 truncate max-w-xs"><?php the_title(); ?></span>
     </div>
@@ -31,7 +31,7 @@ get_header();
       <article class="w-full lg:w-[68%] bg-white rounded-xl border border-slate-200 p-6 md:p-8 shadow-xs">
         
         <!-- Kategori & Judul -->
-        <span class="inline-block px-3 py-1 bg-red-100 text-red-700 text-xs font-extrabold rounded-full uppercase tracking-wider mb-3">
+        <span class="inline-block px-3 py-1 bg-[#DC2626] text-white text-xs font-extrabold rounded uppercase tracking-wider mb-3">
           <?php echo esc_html( $cat_name ); ?>
         </span>
 
