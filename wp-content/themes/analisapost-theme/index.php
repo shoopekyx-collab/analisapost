@@ -10,12 +10,12 @@ get_header();
 <!-- MAIN CONTENT AREA -->
 <div class="p-4 md:p-8">
   
-  <!-- 1. SECTION HEADER: BERITA TERBARU & INVESTIGASI -->
+  <!-- 1. SECTION HEADER: BERITA TERBARU -->
   <div class="mb-6 pb-3 border-b border-slate-200">
     <div class="flex items-center gap-2.5">
       <span class="w-2.5 h-6 md:h-7 bg-[#DC2626] rounded-xs inline-block"></span>
       <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 tracking-tight">
-        BERITA TERBARU & INVESTIGASI
+        BERITA TERBARU
       </h2>
     </div>
     <p class="text-xs text-slate-500 mt-1 pl-4">Menyajikan berita terkini, aktual, kritis, dan berimbang</p>

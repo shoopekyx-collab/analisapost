@@ -58,7 +58,7 @@
 
   <!-- 2. BRANDING & RUANG IKLAN LEADERBOARD (DESKTOP) -->
   <header class="hidden md:flex px-4 md:px-8 py-4 items-center justify-between gap-6 border-b border-slate-100 bg-white">
-    <!-- Logo + Tagline + Slogan -->
+    <!-- Logo + Tagline -->
     <div class="flex items-center gap-4">
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex flex-col group">
         <div class="flex items-center gap-2">
@@ -70,13 +70,6 @@
         </div>
         <p class="text-[10px] text-slate-500 font-bold tracking-widest uppercase mt-0.5">Simple and Independent</p>
       </a>
-
-      <!-- Slogan Divider & Text -->
-      <div class="h-9 w-[1.5px] bg-slate-300 hidden lg:block"></div>
-      <div class="hidden lg:block text-xs leading-tight text-slate-600">
-        <span class="font-medium text-slate-500">Suara Warga,</span><br>
-        <span class="font-extrabold text-slate-800">Cerita Nyata</span>
-      </div>
     </div>
 
     <!-- RUANG IKLAN BANNER LEADERBOARD (728 x 90) -->
