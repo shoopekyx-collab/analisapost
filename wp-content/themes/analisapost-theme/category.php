@@ -6,7 +6,9 @@
 
 get_header();
 $current_cat = get_queried_object();
-$cat_id = ( $current_cat instanceof \WP_Term ) ? (int) $current_cat->term_id : 0;
+$cat_id      = ( $current_cat instanceof \WP_Term ) ? (int) $current_cat->term_id : 0;
+$parent_id   = ( $current_cat instanceof \WP_Term && $current_cat->parent > 0 ) ? (int) $current_cat->parent : $cat_id;
+$parent_cat  = ( $parent_id > 0 && $parent_id !== $cat_id ) ? get_category( $parent_id ) : null;
 ?>
 
 <!-- 4. MAIN CONTENT AREA -->
@@ -16,6 +18,10 @@ $cat_id = ( $current_cat instanceof \WP_Term ) ? (int) $current_cat->term_id : 0
   <div class="mb-7 pb-4 border-b border-slate-200">
     <div class="flex items-center text-xs text-slate-400 space-x-2 mb-2 font-medium">
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-[#0B4D9C] transition">Beranda</a>
+      <?php if ( $parent_cat instanceof \WP_Term ) : ?>
+        <span>›</span>
+        <a href="<?php echo esc_url( get_category_link( $parent_cat->term_id ) ); ?>" class="hover:text-[#0B4D9C] transition"><?php echo esc_html( $parent_cat->name ); ?></a>
+      <?php endif; ?>
       <span>›</span>
       <span class="text-[#DC2626] font-semibold"><?php single_cat_title(); ?></span>
     </div>
@@ -29,20 +35,21 @@ $cat_id = ( $current_cat instanceof \WP_Term ) ? (int) $current_cat->term_id : 0
           </h2>
         </div>
         <p class="text-xs text-slate-500 mt-1 pl-5">
-          <?php echo category_description() ? category_description() : 'Daftar berita terkini, liputan investigasi, dan kabar daerah terpercaya.'; ?>
+          <?php echo category_description() ? wp_kses_post( category_description() ) : 'Daftar berita terkini, liputan aktual, dan kabar terpercaya AnalisaPost.'; ?>
         </p>
       </div>
 
       <!-- Sub-Category Filter Pills -->
-      <div class="flex items-center space-x-2 text-xs font-semibold overflow-x-auto whitespace-nowrap py-1">
-        <?php if ( $cat_id > 0 ) : ?>
-          <a href="<?php echo esc_url( get_category_link( $cat_id ) ); ?>" class="px-3.5 py-1.5 bg-slate-900 text-white rounded-full shadow-xs">Semua</a>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold py-1">
+        <?php if ( $parent_id > 0 ) : ?>
+          <a href="<?php echo esc_url( get_category_link( $parent_id ) ); ?>" class="px-3.5 py-1.5 rounded-full transition <?php echo ( $cat_id === $parent_id ) ? 'bg-[#0B4D9C] text-white shadow-xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'; ?>">Semua</a>
           <?php
-          $subcats = get_categories( array( 'parent' => $cat_id, 'hide_empty' => false ) );
+          $subcats = get_categories( array( 'parent' => $parent_id, 'hide_empty' => false ) );
           if ( ! empty( $subcats ) && is_array( $subcats ) ) :
               foreach ( $subcats as $subcat ) :
+                  $is_active_sub = ( (int) $subcat->term_id === $cat_id );
           ?>
-            <a href="<?php echo esc_url( get_category_link( $subcat->term_id ) ); ?>" class="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full transition">
+            <a href="<?php echo esc_url( get_category_link( $subcat->term_id ) ); ?>" class="px-3.5 py-1.5 rounded-full transition <?php echo $is_active_sub ? 'bg-[#DC2626] text-white shadow-xs' : 'bg-slate-100 hover:bg-[#0B4D9C] hover:text-white text-slate-700'; ?>">
               <?php echo esc_html( $subcat->name ); ?>
             </a>
           <?php 
