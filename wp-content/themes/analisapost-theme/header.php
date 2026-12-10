@@ -27,7 +27,7 @@
 
 <?php
 $ap_slogan = analisapost_get_option( 'slogan', 'Simple and Independent' );
-$ap_wa     = analisapost_get_option( 'whatsapp', '6281234567890' );
+$ap_wa     = analisapost_get_option( 'whatsapp', '6282221118158' );
 $ap_fb     = analisapost_get_option( 'facebook', 'https://facebook.com/analisapost' );
 $ap_ig     = analisapost_get_option( 'instagram', 'https://instagram.com/analisapost' );
 $ap_tk     = analisapost_get_option( 'tiktok', 'https://tiktok.com/@analisapost' );
@@ -190,7 +190,7 @@ $regional_nav_items = array(
       <?php endforeach; ?>
     </div>
 
-    <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">Kabar Regional</p>
+    <p class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider mb-2">Regional</p>
     <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold mb-4">
       <?php foreach ( $regional_nav_items as $r_slug => $r_label ) : ?>
         <a href="<?php echo esc_url( analisapost_get_regional_link( $r_slug ) ); ?>" class="px-2.5 py-1 rounded-full bg-[#0B4D9C] text-white"><?php echo esc_html( $r_label ); ?></a>
@@ -277,10 +277,10 @@ $regional_nav_items = array(
                 </div>
               </div>
 
-              <!-- Kolom 3: Kabar Regional & Iklan Baris -->
+              <!-- Kolom 3: Regional & Iklan Baris -->
               <div class="border-l border-slate-100 pl-4">
                 <p class="text-[10px] font-extrabold text-[#0B4D9C] uppercase tracking-wider pb-2 mb-2 border-b border-slate-100">
-                  Kabar Regional
+                  Regional
                 </p>
                 <div class="space-y-1 mb-3">
                   <?php foreach ( $regional_nav_items as $r_slug => $r_label ) : ?>
@@ -290,7 +290,7 @@ $regional_nav_items = array(
                   <?php endforeach; ?>
                 </div>
                 <a href="<?php echo esc_url( $ap_iklan_url ); ?>" class="block text-center bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold py-1.5 rounded-lg transition">
-                  Iklan Baris Jatim
+                  Iklan Baris
                 </a>
               </div>
             </div>

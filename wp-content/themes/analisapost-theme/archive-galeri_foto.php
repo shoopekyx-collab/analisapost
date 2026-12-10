@@ -17,7 +17,7 @@ $photo_terms  = get_terms( array( 'taxonomy' => 'kategori_foto', 'hide_empty' =>
 $archive_link = get_post_type_archive_link( 'galeri_foto' ) ?: home_url( '/galeri-foto/' );
 $bank_info    = analisapost_get_option( 'bank_info' );
 $qris_info    = analisapost_get_option( 'qris_info' );
-$ap_wa        = analisapost_get_option( 'whatsapp', '6281234567890' );
+$ap_wa        = analisapost_get_option( 'whatsapp', '6282221118158' );
 
 // Siapkan daftar foto dari database; bila belum ada yang diupload admin, tampilkan contoh katalog interaktif
 $catalog_items = array();

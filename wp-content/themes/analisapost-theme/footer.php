@@ -3,10 +3,10 @@ $ap_slogan      = analisapost_get_option( 'slogan', 'Simple and Independent' );
 $ap_profil      = analisapost_get_option( 'profil_singkat' );
 $ap_alamat      = analisapost_get_option( 'alamat' );
 $ap_email       = analisapost_get_option( 'email', 'redaksi@analisapost.com' );
-$ap_telepon     = analisapost_get_option( 'telepon', '(031) 1234-5678' );
+$ap_telepon     = analisapost_get_option( 'telepon', '082221118158' );
 $ap_tel_clean   = (string) preg_replace( '/[^0-9+]/', '', $ap_telepon );
-$ap_wa          = analisapost_get_option( 'whatsapp', '6281234567890' );
-$ap_wa_display  = analisapost_get_option( 'whatsapp_display', '+62 812-3456-7890' );
+$ap_wa          = analisapost_get_option( 'whatsapp', '6282221118158' );
+$ap_wa_display  = analisapost_get_option( 'whatsapp_display', '082221118158' );
 $ap_fb          = analisapost_get_option( 'facebook', 'https://facebook.com/analisapost' );
 $ap_ig          = analisapost_get_option( 'instagram', 'https://instagram.com/analisapost' );
 $ap_tk          = analisapost_get_option( 'tiktok', 'https://tiktok.com/@analisapost' );
@@ -83,11 +83,10 @@ $footer_regions = array(
         </ul>
       </div>
 
-      <!-- KOLOM 4: INFORMASI & LAYANAN (2 col) -->
+      <!-- KOLOM 4: TENTANG KAMI, REDAKSI & LAYANAN (2 col) -->
       <div class="lg:col-span-2 space-y-6">
         <div>
-          <h5 class="text-white font-extrabold uppercase tracking-wider mb-3 pb-1.5 border-b border-slate-800">Informasi</h5>
-          <ul class="space-y-2 text-slate-400">
+          <ul class="space-y-2.5 text-slate-300 font-medium">
             <li><a href="<?php echo esc_url( home_url( '/tentang-kami/' ) ); ?>" class="hover:text-white transition">Tentang Kami</a></li>
             <li><a href="<?php echo esc_url( home_url( '/susunan-redaksi/' ) ); ?>" class="hover:text-white transition">Redaksi</a></li>
             <li><a href="<?php echo esc_url( home_url( '/pedoman-media-siber/' ) ); ?>" class="hover:text-white transition">Pedoman Media Siber</a></li>

@@ -51,7 +51,7 @@ add_action( 'wp_enqueue_scripts', 'analisapost_enqueue_scripts' );
 // =========================================================================
 function analisapost_register_regional_taxonomy(): void {
     $labels = array(
-        'name'              => 'Kabar Regional',
+        'name'              => 'Regional',
         'singular_name'     => 'Regional',
         'search_items'      => 'Cari Wilayah Regional',
         'all_items'         => 'Semua Wilayah Regional',
@@ -61,7 +61,7 @@ function analisapost_register_regional_taxonomy(): void {
         'update_item'       => 'Perbarui Wilayah Regional',
         'add_new_item'      => 'Tambah Wilayah Regional',
         'new_item_name'     => 'Nama Wilayah Regional Baru',
-        'menu_name'         => 'Kabar Regional',
+        'menu_name'         => 'Regional',
     );
 
     register_taxonomy( 'regional', array( 'post' ), array(
@@ -517,9 +517,9 @@ function analisapost_post_editorial_callback( \WP_Post $post ): void {
     <p>
         <label style="display:flex;align-items:center;gap:6px;font-weight:600;">
             <input type="checkbox" name="analisapost_headline" value="1" <?php checked( $is_headline, '1' ); ?> />
-            Jadikan Sorotan Utama (Berita Utama)
+            Jadikan Headline (Berita Utama)
         </label>
-        <span class="description">Centang agar berita ini tampil di kotak Sorotan Utama halaman depan secara manual.</span>
+        <span class="description">Centang agar berita ini tampil di kotak Headline halaman depan secara manual.</span>
     </p>
     <hr />
     <p>
@@ -574,9 +574,9 @@ function analisapost_default_options(): array {
         'profil_singkat'   => 'Media online independen di bawah PT Mata Analisa Media yang menyajikan informasi aktual, berimbang, dan berpegang teguh pada Kode Etik Jurnalistik Indonesia.',
         'alamat'           => 'Surabaya, Jawa Timur - Indonesia',
         'email'            => 'redaksi@analisapost.com',
-        'telepon'          => '(031) 1234-5678',
-        'whatsapp'         => '6281234567890',
-        'whatsapp_display' => '+62 812-3456-7890',
+        'telepon'          => '082221118158',
+        'whatsapp'         => '6282221118158',
+        'whatsapp_display' => '082221118158',
         'facebook'         => 'https://facebook.com/analisapost',
         'instagram'        => 'https://instagram.com/analisapost',
         'tiktok'           => 'https://tiktok.com/@analisapost',
@@ -588,13 +588,14 @@ function analisapost_default_options(): array {
 }
 
 function analisapost_get_option( string $key, string $fallback = '' ): string {
-    $defaults = analisapost_default_options();
-    $saved    = get_option( 'analisapost_settings', array() );
-    if ( is_array( $saved ) && isset( $saved[ $key ] ) && $saved[ $key ] !== '' ) {
+    $defaults     = analisapost_default_options();
+    $saved        = get_option( 'analisapost_settings', array() );
+    $legacy_dummy = array( '(031) 1234-5678', '6281234567890', '+62 812-3456-7890' );
+    if ( is_array( $saved ) && isset( $saved[ $key ] ) && $saved[ $key ] !== '' && ! in_array( (string) $saved[ $key ], $legacy_dummy, true ) ) {
         return (string) $saved[ $key ];
     }
     $mod = get_theme_mod( 'ap_' . $key, '' );
-    if ( is_string( $mod ) && $mod !== '' ) {
+    if ( is_string( $mod ) && $mod !== '' && ! in_array( $mod, $legacy_dummy, true ) ) {
         return $mod;
     }
     if ( isset( $defaults[ $key ] ) ) {
@@ -866,14 +867,14 @@ function analisapost_seed_full_structure( bool $force = false ): void {
 
     // B. Wilayah Regional (Taksonomi 'regional' -> /regional/<slug>/)
     $regionals = array(
-        'jawa-timur' => array( 'name' => 'Jawa Timur', 'desc' => 'Kabar Regional Jawa Timur: liputan aktual dari seluruh kabupaten dan kota di Jawa Timur.' ),
-        'surabaya'   => array( 'name' => 'Surabaya', 'desc' => 'Kabar Regional Surabaya: berita kota pahlawan, pemerintahan daerah, ekonomi, dan peristiwa terkini.' ),
-        'malang'     => array( 'name' => 'Malang', 'desc' => 'Kabar Regional Malang Raya: informasi wisata, pendidikan, budaya, dan berita harian Malang.' ),
-        'bali'       => array( 'name' => 'Bali', 'desc' => 'Kabar Regional Bali: berita pariwisata, seni budaya, UMKM, dan peristiwa terkini Pulau Dewata.' ),
-        'jawa-barat' => array( 'name' => 'Jawa Barat', 'desc' => 'Kabar Regional Jawa Barat: berita terkini Bandung dan seluruh wilayah Jawa Barat.' ),
-        'jakarta'    => array( 'name' => 'Jakarta', 'desc' => 'Kabar Regional DKI Jakarta: dinamika ibu kota, kebijakan publik, ekonomi, dan peristiwa.' ),
-        'sulawesi'   => array( 'name' => 'Sulawesi', 'desc' => 'Kabar Regional Sulawesi: liputan kontributor dari berbagai provinsi di Pulau Sulawesi.' ),
-        'sumatera'   => array( 'name' => 'Sumatera', 'desc' => 'Kabar Regional Sumatera: informasi aktual ekonomi, pembangunan, dan peristiwa Pulau Sumatera.' ),
+        'jawa-timur' => array( 'name' => 'Jawa Timur', 'desc' => 'Berita Regional Jawa Timur: berita aktual dari seluruh kabupaten dan kota di Jawa Timur.' ),
+        'surabaya'   => array( 'name' => 'Surabaya', 'desc' => 'Berita Regional Surabaya: berita kota pahlawan, pemerintahan daerah, ekonomi, dan peristiwa terkini.' ),
+        'malang'     => array( 'name' => 'Malang', 'desc' => 'Berita Regional Malang Raya: informasi wisata, pendidikan, budaya, dan berita harian Malang.' ),
+        'bali'       => array( 'name' => 'Bali', 'desc' => 'Berita Regional Bali: berita pariwisata, seni budaya, UMKM, dan peristiwa terkini Pulau Dewata.' ),
+        'jawa-barat' => array( 'name' => 'Jawa Barat', 'desc' => 'Berita Regional Jawa Barat: berita terkini Bandung dan seluruh wilayah Jawa Barat.' ),
+        'jakarta'    => array( 'name' => 'Jakarta', 'desc' => 'Berita Regional DKI Jakarta: dinamika ibu kota, kebijakan publik, ekonomi, dan peristiwa.' ),
+        'sulawesi'   => array( 'name' => 'Sulawesi', 'desc' => 'Berita Regional Sulawesi: berita kontributor dari berbagai provinsi di Pulau Sulawesi.' ),
+        'sumatera'   => array( 'name' => 'Sumatera', 'desc' => 'Berita Regional Sumatera: informasi aktual ekonomi, pembangunan, dan peristiwa Pulau Sumatera.' ),
     );
     foreach ( $regionals as $r_slug => $r_data ) {
         if ( ! term_exists( $r_slug, 'regional' ) ) {

@@ -108,7 +108,7 @@ $liputan_posts   = array_slice( $non_hero_latest, 3, 3 );
                 <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent"></div>
 
                 <span class="absolute top-3.5 left-3.5 bg-[#DC2626] text-white text-[10px] font-extrabold px-2.5 py-1 rounded shadow-xs tracking-wider uppercase">
-                  SOROTAN UTAMA
+                  HEADLINE
                 </span>
 
                 <div class="absolute bottom-0 left-0 right-0 p-5 md:p-6 text-white">
@@ -143,7 +143,7 @@ $liputan_posts   = array_slice( $non_hero_latest, 3, 3 );
             <div class="relative rounded-2xl overflow-hidden h-[360px] md:h-[400px] shadow-sm bg-slate-900">
               <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80" alt="AnalisaPost" class="w-full h-full object-cover opacity-90">
               <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent"></div>
-              <span class="absolute top-3.5 left-3.5 bg-[#DC2626] text-white text-[10px] font-extrabold px-2.5 py-1 rounded uppercase">SOROTAN UTAMA</span>
+              <span class="absolute top-3.5 left-3.5 bg-[#DC2626] text-white text-[10px] font-extrabold px-2.5 py-1 rounded uppercase">HEADLINE</span>
               <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
                 <h3 class="news-title text-xl font-extrabold leading-tight">Selamat Datang di Portal Berita AnalisaPost</h3>
                 <p class="text-xs text-slate-300 mt-2">Tambahkan artikel berita melalui WP-Admin → Pos untuk menampilkannya secara otomatis di sini.</p>
@@ -223,13 +223,13 @@ $liputan_posts   = array_slice( $non_hero_latest, 3, 3 );
         </div>
       </div>
 
-      <!-- DAFTAR LIPUTAN TERBARU (3 KOLOM) -->
+      <!-- BERITA TERBARU (3 KOLOM) -->
       <div>
         <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200">
           <div class="flex items-center gap-2">
             <span class="w-2 h-5 bg-[#DC2626] rounded-xs inline-block"></span>
             <h3 class="font-extrabold text-sm md:text-base text-slate-900 uppercase tracking-wider">
-              DAFTAR LIPUTAN TERBARU
+              BERITA TERBARU
             </h3>
           </div>
           <span class="text-xs text-slate-400">Diperbarui setiap jam</span>
@@ -288,14 +288,14 @@ $liputan_posts   = array_slice( $non_hero_latest, 3, 3 );
       </div>
 
       <!-- ===================================================================== -->
-      <!-- 3. FOKUS REGIONAL (/regional/<daerah>) -->
+      <!-- 3. REGIONAL (/regional/<daerah>) -->
       <!-- ===================================================================== -->
       <div>
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="relative inline-flex items-center">
             <span class="w-2.5 h-8 bg-[#DC2626] -skew-x-12 inline-block mr-1 rounded-xs"></span>
             <div class="bg-[#0B4D9C] text-white font-extrabold text-xs md:text-sm uppercase tracking-wider px-5 py-1.5 -skew-x-12 shadow-sm rounded-xs">
-              <span class="skew-x-12 inline-block">FOKUS REGIONAL</span>
+              <span class="skew-x-12 inline-block">REGIONAL</span>
             </div>
           </div>
           <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
@@ -324,7 +324,7 @@ $liputan_posts   = array_slice( $non_hero_latest, 3, 3 );
           );
           foreach ( $featured_regions as $reg ) : ?>
             <a href="<?php echo esc_url( analisapost_get_regional_link( $reg['slug'] ) ); ?>" class="group block relative rounded-xl overflow-hidden h-36 bg-slate-900 shadow-2xs">
-              <img src="<?php echo esc_url( $reg['img'] ); ?>" alt="Kabar Regional <?php echo esc_attr( $reg['label'] ); ?>" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-85">
+              <img src="<?php echo esc_url( $reg['img'] ); ?>" alt="Regional <?php echo esc_attr( $reg['label'] ); ?>" class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-85">
               <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
               <span class="absolute bottom-2.5 left-2.5 bg-[#DC2626] text-white text-xs font-bold px-3 py-1 rounded shadow-xs">
                 <?php echo esc_html( $reg['label'] ); ?>

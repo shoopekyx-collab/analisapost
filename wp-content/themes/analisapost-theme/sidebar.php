@@ -3,7 +3,7 @@
  * Sidebar AnalisaPost
  * Mencakup: Berita Terpopuler (Otomatis), Video AnalisaPost, Kabar Regional, Google Ads 300x250, & Iklan Baris.
  */
-$ap_wa = analisapost_get_option( 'whatsapp', '6281234567890' );
+$ap_wa = analisapost_get_option( 'whatsapp', '6282221118158' );
 ?>
 <aside class="w-full lg:w-[32%] space-y-6 mt-8 lg:mt-0">
   
@@ -150,11 +150,11 @@ $ap_wa = analisapost_get_option( 'whatsapp', '6281234567890' );
     <?php endif; ?>
   </div>
 
-  <!-- WIDGET 3: KABAR REGIONAL (KANAL DAERAH) -->
+  <!-- WIDGET 3: REGIONAL -->
   <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
     <div class="flex items-center gap-2 border-b border-slate-200 pb-3 mb-3.5">
       <span class="w-1.5 h-4 bg-[#0B4D9C] rounded-xs inline-block"></span>
-      <h4 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider">KABAR REGIONAL</h4>
+      <h4 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider">REGIONAL</h4>
     </div>
     <div class="flex flex-wrap gap-2 text-xs font-bold">
       <?php
@@ -190,14 +190,13 @@ $ap_wa = analisapost_get_option( 'whatsapp', '6281234567890' );
     <span class="text-[9px] text-slate-400">Iklan oleh Google</span>
   </div>
 
-  <!-- WIDGET 5: SLOT IKLAN BARIS JAWA TIMUR -->
+  <!-- WIDGET 5: SLOT IKLAN BARIS -->
   <div class="ad-baris rounded-xl p-5 shadow-xs">
     <div class="flex items-center justify-between border-b border-emerald-200 pb-2.5 mb-3.5">
       <div class="flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-        <h4 class="font-extrabold text-xs text-emerald-950 uppercase tracking-wide">IKLAN BARIS JAWA TIMUR</h4>
+        <h4 class="font-extrabold text-xs text-emerald-950 uppercase tracking-wide">IKLAN BARIS</h4>
       </div>
-      <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">Lokal</span>
     </div>
 
     <div class="space-y-3 text-xs">

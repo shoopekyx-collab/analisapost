@@ -7,7 +7,7 @@ get_header();
 
 $galeri_url = get_post_type_archive_link( 'galeri_foto' ) ?: home_url( '/galeri-foto/' );
 $bank_info  = analisapost_get_option( 'bank_info' );
-$ap_wa      = analisapost_get_option( 'whatsapp', '6281234567890' );
+$ap_wa      = analisapost_get_option( 'whatsapp', '6282221118158' );
 ?>
 
 <div class="p-4 md:p-8">

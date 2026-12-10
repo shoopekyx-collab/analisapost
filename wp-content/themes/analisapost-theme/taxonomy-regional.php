@@ -25,7 +25,7 @@ $all_regions = get_terms( array(
     <div class="flex items-center text-xs text-slate-400 space-x-2 mb-3 font-medium">
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="hover:text-[#0B4D9C] transition">Beranda</a>
       <span>›</span>
-      <span>Kabar Regional</span>
+      <span>Regional</span>
       <span>›</span>
       <span class="text-[#DC2626] font-bold"><?php echo esc_html( $region_name ); ?></span>
     </div>
@@ -35,7 +35,7 @@ $all_regions = get_terms( array(
         <div class="inline-flex items-center mb-2">
           <span class="w-2.5 h-7 bg-[#DC2626] -skew-x-12 inline-block mr-1 rounded-xs"></span>
           <span class="bg-[#0B4D9C] text-white font-extrabold text-xs uppercase tracking-wider px-4 py-1 -skew-x-12 rounded-xs">
-            <span class="skew-x-12 inline-block">KABAR REGIONAL</span>
+            <span class="skew-x-12 inline-block">REGIONAL</span>
           </span>
         </div>
         <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight uppercase">
@@ -104,7 +104,7 @@ $all_regions = get_terms( array(
           <p class="text-2xl mb-2">📍</p>
           <h3 class="font-extrabold text-slate-900 text-base">Belum Ada Berita di Kanal Regional <?php echo esc_html( $region_name ); ?></h3>
           <p class="text-xs text-slate-500 mt-1.5 max-w-md mx-auto">
-            Kontributor atau redaksi dapat menandai wilayah <strong><?php echo esc_html( $region_name ); ?></strong> pada panel <em>Kabar Regional</em> saat menerbitkan berita di WP-Admin.
+            Kontributor atau redaksi dapat menandai wilayah <strong><?php echo esc_html( $region_name ); ?></strong> pada panel <em>Regional</em> saat menerbitkan berita di WP-Admin.
           </p>
           <a href="<?php echo esc_url( home_url( '/kontributor/' ) ); ?>" class="inline-block mt-4 bg-[#0B4D9C] hover:bg-[#DC2626] text-white text-xs font-bold px-4 py-2 rounded-lg transition">
             Gabung Jadi Kontributor Daerah →

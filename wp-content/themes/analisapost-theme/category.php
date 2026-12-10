@@ -101,7 +101,7 @@ $parent_cat  = ( $parent_id > 0 && $parent_id !== $cat_id ) ? get_category( $par
                   <img src="https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                 <?php endif; ?>
                 <span class="absolute top-3 left-3 bg-[#DC2626] text-white text-[10px] font-extrabold px-2.5 py-1 rounded shadow-sm tracking-wide">
-                  SOROTAN UTAMA
+                  HEADLINE
                 </span>
               </div>
               <div class="md:col-span-5 p-6 flex flex-col justify-between">
@@ -135,7 +135,7 @@ $parent_cat  = ( $parent_id > 0 && $parent_id !== $cat_id ) ? get_category( $par
             <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-200">
               <h4 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider flex items-center gap-2">
                 <span class="w-1.5 h-4 bg-[#DC2626] rounded-xs"></span>
-                Daftar Liputan Terbaru
+                Berita Terbaru
               </h4>
               <span class="text-xs text-slate-400">Diperbarui berkala</span>
             </div>
@@ -188,7 +188,7 @@ $parent_cat  = ( $parent_id > 0 && $parent_id !== $cat_id ) ? get_category( $par
         <!-- D. LIST ARTIKEL HORIZONTAL -->
         <?php if ( ! empty( $list_posts ) ) : ?>
           <div class="space-y-4">
-            <h4 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider mb-2">Liputan Terkait Lainnya</h4>
+            <h4 class="font-extrabold text-sm text-slate-900 uppercase tracking-wider mb-2">Berita Terkait Lainnya</h4>
             
             <?php foreach ( $list_posts as $post ) : setup_postdata( $post ); ?>
               <article class="flex gap-4 p-3.5 rounded-xl border border-slate-100 hover:border-slate-200 hover:bg-slate-50 transition group">
