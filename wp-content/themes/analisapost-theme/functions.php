@@ -584,7 +584,7 @@ function analisapost_default_options(): array {
         'twitter'          => 'https://x.com/analisapost',
         'bank_info'        => 'Bank BCA 1234567890 a.n. PT Mata Analisa Media',
         'qris_info'        => 'QRIS Resmi PT Mata Analisa Media (Konfirmasi bukti via WhatsApp Redaksi)',
-        'login_slug'       => 'masuk-redaksi',
+        'login_slug'       => 'login-redaksi',
         'hide_wp_login'    => '1',
     );
 }
@@ -592,7 +592,7 @@ function analisapost_default_options(): array {
 function analisapost_get_option( string $key, string $fallback = '' ): string {
     $defaults     = analisapost_default_options();
     $saved        = get_option( 'analisapost_settings', array() );
-    $legacy_dummy = array( '(031) 1234-5678', '6281234567890', '+62 812-3456-7890' );
+    $legacy_dummy = array( '(031) 1234-5678', '6281234567890', '+62 812-3456-7890', 'masuk-redaksi' );
     if ( is_array( $saved ) && isset( $saved[ $key ] ) && $saved[ $key ] !== '' && ! in_array( (string) $saved[ $key ], $legacy_dummy, true ) ) {
         return (string) $saved[ $key ];
     }
@@ -639,7 +639,7 @@ function analisapost_settings_page_html(): void {
             if ( isset( $_POST[ $k ] ) ) {
                 if ( $k === 'login_slug' ) {
                     $clean_slug = sanitize_title( (string) $_POST[ $k ] );
-                    $new_opts[ $k ] = ! empty( $clean_slug ) ? $clean_slug : 'masuk-redaksi';
+                    $new_opts[ $k ] = ! empty( $clean_slug ) ? $clean_slug : 'login-redaksi';
                 } else {
                     $new_opts[ $k ] = ( $k === 'profil_singkat' || $k === 'alamat' )
                         ? sanitize_textarea_field( (string) $_POST[ $k ] )
@@ -675,7 +675,7 @@ function analisapost_settings_page_html(): void {
                 $error_notice = $uid->get_error_message();
             } else {
                 update_user_meta( (int) $uid, 'ap_jabatan', 'Redaktur AnalisaPost' );
-                $notice = 'Akun Redaktur "' . $r_user . '" berhasil dibuat! Berikan URL login: ' . home_url( '/' . analisapost_get_option( 'login_slug', 'masuk-redaksi' ) . '/' );
+                $notice = 'Akun Redaktur "' . $r_user . '" berhasil dibuat! Berikan URL login: ' . home_url( '/' . analisapost_get_option( 'login_slug', 'login-redaksi' ) . '/' );
             }
         }
     }
@@ -686,7 +686,7 @@ function analisapost_settings_page_html(): void {
         $notice = 'Seluruh Kategori Utama, Subkategori, Wilayah Regional, Kategori Galeri Foto, dan Halaman Informasi resmi AnalisaPost berhasil disinkronkan!';
     }
 
-    $current_login_slug = analisapost_get_option( 'login_slug', 'masuk-redaksi' );
+    $current_login_slug = analisapost_get_option( 'login_slug', 'login-redaksi' );
     $current_login_url  = home_url( '/' . $current_login_slug . '/' );
     $hide_wp_login      = analisapost_get_option( 'hide_wp_login', '1' ) === '1';
     ?>
@@ -1135,7 +1135,7 @@ function analisapost_get_youtube_embed( string $url ): string {
 }
 
 // =========================================================================
-// 12. MODUL PORTAL REDAKSI WHITE-LABEL & CUSTOM LOGIN URL (/masuk-redaksi)
+// 12. MODUL PORTAL REDAKSI WHITE-LABEL & CUSTOM LOGIN URL (/login-redaksi)
 // =========================================================================
 $ap_redaksi_module = get_template_directory() . '/inc/redaksi-portal.php';
 if ( file_exists( $ap_redaksi_module ) ) {

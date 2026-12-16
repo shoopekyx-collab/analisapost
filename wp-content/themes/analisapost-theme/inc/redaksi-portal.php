@@ -1,7 +1,7 @@
 <?php
 /**
  * Portal Redaksi & White-Label CMS AnalisaPost
- * - Custom Login URL (default: /masuk-redaksi) + halaman login standalone modern
+ * - Custom Login URL (default: /login-redaksi) + halaman login standalone modern
  * - Sembunyikan /wp-login.php & redirect /wp-admin tamu agar tidak dikenali sebagai WordPress
  * - Role khusus 'redaktur_analisapost' (hanya posting, edit, upload foto & publish berita)
  * - Desain UI Dashboard & Editor khusus untuk user redaksi (100% bebas branding WordPress)
@@ -21,8 +21,8 @@ function analisapost_is_redaksi_user(): bool {
 }
 
 function analisapost_get_login_slug(): string {
-    $slug = sanitize_title( analisapost_get_option( 'login_slug', 'masuk-redaksi' ) );
-    return ! empty( $slug ) ? $slug : 'masuk-redaksi';
+    $slug = sanitize_title( analisapost_get_option( 'login_slug', 'login-redaksi' ) );
+    return ! empty( $slug ) ? $slug : 'login-redaksi';
 }
 
 function analisapost_get_custom_login_url( array $args = array() ): string {
@@ -111,7 +111,7 @@ add_action( 'wp_footer', function(): void {
 }, 99 );
 
 // =========================================================================
-// 4. CUSTOM LOGIN URL (/masuk-redaksi) & SEMBUNYIKAN /wp-login.php
+// 4. CUSTOM LOGIN URL (/login-redaksi) & SEMBUNYIKAN /wp-login.php
 // =========================================================================
 add_filter( 'login_url', function( string $login_url, string $redirect = '', bool $force_reauth = false ): string {
     $args = array();
@@ -128,7 +128,7 @@ add_filter( 'logout_url', function( string $logout_url, string $redirect = '' ):
     ) );
 }, 10, 2 );
 
-// Tangkap akses langsung ke /masuk-redaksi (atau ?portal=masuk-redaksi)
+// Tangkap akses langsung ke /login-redaksi (atau ?portal=login-redaksi)
 function analisapost_handle_custom_login_route(): void {
     $slug = analisapost_get_login_slug();
 
@@ -729,7 +729,7 @@ add_action( 'admin_bar_menu', function( \WP_Admin_Bar $wp_admin_bar ): void {
         'meta'  => array( 'target' => '_blank' ),
     ) );
 
-    // Kanan: Profil & Tombol Keluar (langsung ke /masuk-redaksi/?aksi=keluar)
+    // Kanan: Profil & Tombol Keluar (langsung ke /login-redaksi/?aksi=keluar)
     $wp_admin_bar->add_node( array(
         'id'     => 'ap-logout-btn',
         'parent' => 'top-secondary',
