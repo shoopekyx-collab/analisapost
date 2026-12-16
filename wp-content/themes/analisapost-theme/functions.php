@@ -584,6 +584,8 @@ function analisapost_default_options(): array {
         'twitter'          => 'https://x.com/analisapost',
         'bank_info'        => 'Bank BCA 1234567890 a.n. PT Mata Analisa Media',
         'qris_info'        => 'QRIS Resmi PT Mata Analisa Media (Konfirmasi bukti via WhatsApp Redaksi)',
+        'login_slug'       => 'masuk-redaksi',
+        'hide_wp_login'    => '1',
     );
 }
 
@@ -625,19 +627,57 @@ function analisapost_settings_page_html(): void {
 
     $notice = '';
 
-    // Simpan Pengaturan Kontak & Profil
+    // Simpan Pengaturan Kontak, Profil & Portal Redaksi
     if ( isset( $_POST['ap_save_settings'] ) && check_admin_referer( 'ap_settings_action', 'ap_settings_nonce' ) ) {
         $defaults = analisapost_default_options();
         $new_opts = array();
         foreach ( array_keys( $defaults ) as $k ) {
+            if ( $k === 'hide_wp_login' ) {
+                $new_opts[ $k ] = isset( $_POST['hide_wp_login'] ) ? '1' : '0';
+                continue;
+            }
             if ( isset( $_POST[ $k ] ) ) {
-                $new_opts[ $k ] = ( $k === 'profil_singkat' || $k === 'alamat' )
-                    ? sanitize_textarea_field( (string) $_POST[ $k ] )
-                    : sanitize_text_field( (string) $_POST[ $k ] );
+                if ( $k === 'login_slug' ) {
+                    $clean_slug = sanitize_title( (string) $_POST[ $k ] );
+                    $new_opts[ $k ] = ! empty( $clean_slug ) ? $clean_slug : 'masuk-redaksi';
+                } else {
+                    $new_opts[ $k ] = ( $k === 'profil_singkat' || $k === 'alamat' )
+                        ? sanitize_textarea_field( (string) $_POST[ $k ] )
+                        : sanitize_text_field( (string) $_POST[ $k ] );
+                }
             }
         }
         update_option( 'analisapost_settings', $new_opts );
-        $notice = 'Pengaturan Profil, Kontak, Media Sosial & Pembayaran berhasil disimpan.';
+        $notice = 'Pengaturan Profil, Kontak, Media Sosial & Portal Redaksi berhasil disimpan.';
+    }
+
+    // Buat Akun Redaktur Baru (1-Klik dengan Role Khusus White-Label)
+    $error_notice = '';
+    if ( isset( $_POST['ap_create_redaktur'] ) && check_admin_referer( 'ap_redaktur_action', 'ap_redaktur_nonce' ) ) {
+        $r_user = sanitize_user( (string) ( $_POST['r_username'] ?? '' ) );
+        $r_name = sanitize_text_field( (string) ( $_POST['r_display_name'] ?? '' ) );
+        $r_mail = sanitize_email( (string) ( $_POST['r_email'] ?? '' ) );
+        $r_pass = (string) ( $_POST['r_password'] ?? '' );
+
+        if ( empty( $r_user ) || empty( $r_mail ) || empty( $r_pass ) ) {
+            $error_notice = 'Username, Email, dan Kata Sandi Redaktur wajib diisi.';
+        } elseif ( username_exists( $r_user ) || email_exists( $r_mail ) ) {
+            $error_notice = 'Username atau Email sudah terdaftar. Gunakan yang lain.';
+        } else {
+            $uid = wp_insert_user( array(
+                'user_login'   => $r_user,
+                'user_pass'    => $r_pass,
+                'user_email'   => $r_mail,
+                'display_name' => $r_name ?: $r_user,
+                'role'         => 'redaktur_analisapost',
+            ) );
+            if ( is_wp_error( $uid ) ) {
+                $error_notice = $uid->get_error_message();
+            } else {
+                update_user_meta( (int) $uid, 'ap_jabatan', 'Redaktur AnalisaPost' );
+                $notice = 'Akun Redaktur "' . $r_user . '" berhasil dibuat! Berikan URL login: ' . home_url( '/' . analisapost_get_option( 'login_slug', 'masuk-redaksi' ) . '/' );
+            }
+        }
     }
 
     // Sinkronkan Struktur Kategori, Subkategori, Regional, Galeri Foto & Halaman Info
@@ -646,21 +686,43 @@ function analisapost_settings_page_html(): void {
         $notice = 'Seluruh Kategori Utama, Subkategori, Wilayah Regional, Kategori Galeri Foto, dan Halaman Informasi resmi AnalisaPost berhasil disinkronkan!';
     }
 
-    $opts = analisapost_default_options();
+    $current_login_slug = analisapost_get_option( 'login_slug', 'masuk-redaksi' );
+    $current_login_url  = home_url( '/' . $current_login_slug . '/' );
+    $hide_wp_login      = analisapost_get_option( 'hide_wp_login', '1' ) === '1';
     ?>
     <div class="wrap">
         <h1>Pengaturan Portal Berita AnalisaPost</h1>
-        <p>Edit profil singkat redaksi, informasi kontak, tautan media sosial, dan rekening pembayaran Galeri Foto yang tampil di Footer & halaman situs.</p>
+        <p>Edit profil singkat redaksi, informasi kontak, tautan media sosial, rekening Galeri Foto, serta Portal Login Redaksi (White-Label).</p>
 
         <?php if ( ! empty( $notice ) ) : ?>
             <div class="notice notice-success is-dismissible"><p><strong><?php echo esc_html( $notice ); ?></strong></p></div>
+        <?php endif; ?>
+        <?php if ( ! empty( $error_notice ) ) : ?>
+            <div class="notice notice-error is-dismissible"><p><strong><?php echo esc_html( $error_notice ); ?></strong></p></div>
         <?php endif; ?>
 
         <div style="display:grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; margin-top: 16px;">
             <form method="post" style="background:#fff; padding:20px 24px; border:1px solid #ccd0d4; border-radius:8px;">
                 <?php wp_nonce_field( 'ap_settings_action', 'ap_settings_nonce' ); ?>
-                <h2>Identitas, Kontak & Media Sosial Footer</h2>
+                <h2>Identitas, Kontak, Media Sosial &amp; URL Login Redaksi</h2>
                 <table class="form-table">
+                    <tr>
+                        <th><label for="login_slug">URL Login Kustom Redaksi</label></th>
+                        <td>
+                            <code><?php echo esc_html( home_url( '/' ) ); ?></code>
+                            <input type="text" id="login_slug" name="login_slug" value="<?php echo esc_attr( $current_login_slug ); ?>" class="regular-text" style="width:180px;" />
+                            <p class="description">URL Login aktif saat ini: <a href="<?php echo esc_url( $current_login_url ); ?>" target="_blank"><strong><?php echo esc_html( $current_login_url ); ?></strong></a> (atau <code><?php echo esc_html( home_url( '/?portal=' . $current_login_slug ) ); ?></code>)</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th><label for="hide_wp_login">Sembunyikan Login WordPress</label></th>
+                        <td>
+                            <label>
+                                <input type="checkbox" id="hide_wp_login" name="hide_wp_login" value="1" <?php checked( $hide_wp_login ); ?> />
+                                <strong>Aktifkan proteksi</strong> — Blokir akses langsung ke <code>/wp-login.php</code> &amp; <code>/wp-admin</code> (tampilkan 404 bagi yang belum login).
+                            </label>
+                        </td>
+                    </tr>
                     <tr>
                         <th><label for="slogan">Slogan</label></th>
                         <td><input type="text" id="slogan" name="slogan" value="<?php echo esc_attr( analisapost_get_option( 'slogan' ) ); ?>" class="regular-text" /></td>
@@ -700,19 +762,36 @@ function analisapost_settings_page_html(): void {
                 <p><button type="submit" name="ap_save_settings" class="button button-primary button-large">Simpan Pengaturan</button></p>
             </form>
 
-            <div style="background:#fff; padding:20px 24px; border:1px solid #ccd0d4; border-radius:8px;">
-                <h2>Sinkronisasi Struktur Web</h2>
-                <p>Klik tombol di bawah untuk memastikan seluruh struktur resmi AnalisaPost tercipta lengkap di database WordPress (aman dijalankan berulang, tidak menghapus data lama):</p>
-                <ul style="list-style:disc; padding-left:18px; line-height:1.6;">
-                    <li><strong>19 Kategori Utama &amp; 80+ Subkategori</strong> (lengkap dengan slug &amp; deskripsi SEO)</li>
-                    <li><strong>8 Kanal Regional</strong> (Jawa Timur, Surabaya, Malang, Bali, Jawa Barat, Jakarta, Sulawesi, Sumatera)</li>
-                    <li><strong>8 Subkategori Galeri Foto</strong></li>
-                    <li><strong>Halaman Informasi &amp; Layanan Footer</strong> (Tentang Kami, Redaksi, Pedoman Media Siber, Kode Etik Jurnalistik, Kebijakan Privasi, Pasang Iklan, Kerjasama, Liputan/Event, Rilis, Kontributor)</li>
-                </ul>
-                <form method="post" style="margin-top:16px;">
-                    <?php wp_nonce_field( 'ap_seeder_action', 'ap_seeder_nonce' ); ?>
-                    <button type="submit" name="ap_run_seeder" class="button button-secondary button-large" style="width:100%;">🔄 Sinkronkan Struktur &amp; Flush Permalink</button>
-                </form>
+            <div style="display:flex; flex-direction:column; gap:20px;">
+                <!-- KARTU BUAT AKUN REDAKTUR BARU -->
+                <div style="background:#fff; padding:20px 24px; border:1px solid #0B4D9C; border-radius:8px;">
+                    <h2 style="margin-top:0;color:#0B4D9C;">👤 Buat Akun Redaktur Baru</h2>
+                    <p style="font-size:12.5px;color:#475569;">Akun dengan peran <strong>Redaktur AnalisaPost</strong> hanya dapat menulis, menyunting, mengunggah foto, dan mempublikasikan berita dalam tampilan <strong>Portal Redaksi White-Label</strong> (tanpa jejak WordPress).</p>
+                    <form method="post">
+                        <?php wp_nonce_field( 'ap_redaktur_action', 'ap_redaktur_nonce' ); ?>
+                        <p><label><strong>Username</strong><br><input type="text" name="r_username" required placeholder="misal: redaktur1" style="width:100%;" /></label></p>
+                        <p><label><strong>Nama Tampilan (Penulis)</strong><br><input type="text" name="r_display_name" required placeholder="misal: Budi Redaktur" style="width:100%;" /></label></p>
+                        <p><label><strong>Email</strong><br><input type="email" name="r_email" required placeholder="budi@analisapost.com" style="width:100%;" /></label></p>
+                        <p><label><strong>Kata Sandi</strong><br><input type="text" name="r_password" required placeholder="Minimal 8 karakter" style="width:100%;" /></label></p>
+                        <p><button type="submit" name="ap_create_redaktur" class="button button-primary" style="width:100%;">+ Buat Akun Redaktur</button></p>
+                    </form>
+                </div>
+
+                <!-- KARTU SINKRONISASI STRUKTUR -->
+                <div style="background:#fff; padding:20px 24px; border:1px solid #ccd0d4; border-radius:8px;">
+                    <h2 style="margin-top:0;">Sinkronisasi Struktur Web</h2>
+                    <p>Klik tombol di bawah untuk memastikan seluruh struktur resmi AnalisaPost tercipta lengkap di database (aman dijalankan berulang, tidak menghapus data lama):</p>
+                    <ul style="list-style:disc; padding-left:18px; line-height:1.6;">
+                        <li><strong>19 Kategori Utama &amp; 80+ Subkategori</strong> (lengkap dengan slug &amp; deskripsi SEO)</li>
+                        <li><strong>8 Kanal Regional</strong> (Jawa Timur, Surabaya, Malang, Bali, Jawa Barat, Jakarta, Sulawesi, Sumatera)</li>
+                        <li><strong>8 Subkategori Galeri Foto</strong></li>
+                        <li><strong>Halaman Tentang Kami, Redaksi &amp; Layanan Footer</strong></li>
+                    </ul>
+                    <form method="post" style="margin-top:16px;">
+                        <?php wp_nonce_field( 'ap_seeder_action', 'ap_seeder_nonce' ); ?>
+                        <button type="submit" name="ap_run_seeder" class="button button-secondary button-large" style="width:100%;">🔄 Sinkronkan Struktur &amp; Flush Permalink</button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -1053,4 +1132,12 @@ function analisapost_get_youtube_embed( string $url ): string {
         return 'https://www.youtube.com/embed/' . $m[1];
     }
     return '';
+}
+
+// =========================================================================
+// 12. MODUL PORTAL REDAKSI WHITE-LABEL & CUSTOM LOGIN URL (/masuk-redaksi)
+// =========================================================================
+$ap_redaksi_module = get_template_directory() . '/inc/redaksi-portal.php';
+if ( file_exists( $ap_redaksi_module ) ) {
+    require_once $ap_redaksi_module;
 }
