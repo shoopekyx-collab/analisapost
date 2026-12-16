@@ -766,7 +766,7 @@ function analisapost_settings_page_html(): void {
                 <!-- KARTU BUAT AKUN REDAKTUR BARU -->
                 <div style="background:#fff; padding:20px 24px; border:1px solid #0B4D9C; border-radius:8px;">
                     <h2 style="margin-top:0;color:#0B4D9C;">👤 Buat Akun Redaktur Baru</h2>
-                    <p style="font-size:12.5px;color:#475569;">Akun dengan peran <strong>Redaktur AnalisaPost</strong> hanya dapat menulis, menyunting, mengunggah foto, dan mempublikasikan berita dalam tampilan <strong>Portal Redaksi White-Label</strong> (tanpa jejak WordPress).</p>
+                    <p style="font-size:12.5px;color:#475569;">Akun dengan peran <strong>Redaktur AnalisaPost</strong> otomatis diarahkan ke aplikasi mandiri <a href="<?php echo esc_url( home_url( '/ruang-redaksi/' ) ); ?>" target="_blank"><strong>/ruang-redaksi/</strong></a> (100% bebas /wp-admin/ &amp; WordPress).</p>
                     <form method="post">
                         <?php wp_nonce_field( 'ap_redaktur_action', 'ap_redaktur_nonce' ); ?>
                         <p><label><strong>Username</strong><br><input type="text" name="r_username" required placeholder="misal: redaktur1" style="width:100%;" /></label></p>
@@ -1135,9 +1135,13 @@ function analisapost_get_youtube_embed( string $url ): string {
 }
 
 // =========================================================================
-// 12. MODUL PORTAL REDAKSI WHITE-LABEL & CUSTOM LOGIN URL (/login-redaksi)
+// 12. MODUL PORTAL REDAKSI WHITE-LABEL, CUSTOM LOGIN & RUANG REDAKSI MANDIRI
 // =========================================================================
 $ap_redaksi_module = get_template_directory() . '/inc/redaksi-portal.php';
 if ( file_exists( $ap_redaksi_module ) ) {
     require_once $ap_redaksi_module;
+}
+$ap_newsroom_app = get_template_directory() . '/inc/ruang-redaksi-app.php';
+if ( file_exists( $ap_newsroom_app ) ) {
+    require_once $ap_newsroom_app;
 }

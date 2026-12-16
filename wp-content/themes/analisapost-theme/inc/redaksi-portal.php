@@ -93,8 +93,9 @@ add_action( 'wp_footer', function(): void {
     if ( ! analisapost_is_redaksi_user() ) {
         return;
     }
+    $nr_url    = function_exists( 'analisapost_get_newsroom_url' ) ? analisapost_get_newsroom_url() : home_url( '/ruang-redaksi/' );
     $edit_link = ( is_single() && current_user_can( 'edit_post', (int) get_the_ID() ) )
-        ? get_edit_post_link( (int) get_the_ID(), 'url' )
+        ? add_query_arg( array( 'tab' => 'tulis', 'id' => (int) get_the_ID() ), $nr_url )
         : '';
     ?>
     <div style="position:fixed;bottom:76px;right:18px;z-index:9999;display:flex;gap:8px;font-family:'Plus Jakarta Sans',sans-serif;">
@@ -103,7 +104,7 @@ add_action( 'wp_footer', function(): void {
                 ✏️ Edit Berita Ini
             </a>
         <?php endif; ?>
-        <a href="<?php echo esc_url( admin_url( 'index.php' ) ); ?>" style="background:#0B4D9C;color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 10px 25px rgba(15,23,42,.25);display:inline-flex;align-items:center;gap:6px;">
+        <a href="<?php echo esc_url( $nr_url ); ?>" style="background:#0B4D9C;color:#fff;font-size:12px;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 10px 25px rgba(15,23,42,.25);display:inline-flex;align-items:center;gap:6px;">
             📰 Ruang Redaksi
         </a>
     </div>
@@ -153,9 +154,10 @@ function analisapost_handle_custom_login_route(): void {
         exit;
     }
 
-    // Jika sudah login, langsung masuk ke dashboard
+    // Jika sudah login, arahkan Redaktur ke /ruang-redaksi/ dan Admin ke dashboard penuh
     if ( is_user_logged_in() ) {
-        wp_safe_redirect( admin_url( 'index.php' ) );
+        $dest = current_user_can( 'manage_options' ) ? admin_url( 'index.php' ) : home_url( '/ruang-redaksi/' );
+        wp_safe_redirect( $dest );
         exit;
     }
 
@@ -195,7 +197,7 @@ function analisapost_handle_custom_login_route(): void {
             } else {
                 $redirect_to = ! empty( $_POST['ap_redirect_to'] ) ? esc_url_raw( (string) $_POST['ap_redirect_to'] ) : admin_url( 'index.php' );
                 if ( ! user_can( $signon, 'manage_options' ) ) {
-                    $redirect_to = admin_url( 'index.php' );
+                    $redirect_to = home_url( '/ruang-redaksi/' );
                 }
                 wp_safe_redirect( $redirect_to );
                 exit;
@@ -541,10 +543,10 @@ function analisapost_render_custom_login_page( string $error_msg, string $succes
 // 5. WHITE-LABEL & REDESIGN DASHBOARD KHUSUS USER REDAKSI (NON-ADMIN)
 // =========================================================================
 
-// Redirect non-admin ke Beranda Redaksi saat login
+// Redirect non-admin ke Ruang Redaksi Mandiri (/ruang-redaksi/) saat login
 add_filter( 'login_redirect', function( string $redirect_to, string $requested_redirect_to, $user ): string {
     if ( $user instanceof \WP_User && ! user_can( $user, 'manage_options' ) ) {
-        return admin_url( 'index.php' );
+        return home_url( '/ruang-redaksi/' );
     }
     return $redirect_to;
 }, 10, 3 );
@@ -645,47 +647,14 @@ add_action( 'init', function(): void {
     }
 }, 99 );
 
-// Blokir akses langsung user redaksi ke halaman teknis WordPress
+// Arahkan seluruh akses /wp-admin/ oleh user redaksi ke Ruang Redaksi Mandiri (/ruang-redaksi/)
 add_action( 'admin_init', function(): void {
     if ( ! analisapost_is_redaksi_user() || wp_doing_ajax() ) {
         return;
     }
-    global $pagenow;
-    $blocked_pages = array(
-        'edit-comments.php',
-        'comment.php',
-        'tools.php',
-        'import.php',
-        'export.php',
-        'site-health.php',
-        'export-personal-data.php',
-        'erase-personal-data.php',
-        'themes.php',
-        'customize.php',
-        'widgets.php',
-        'nav-menus.php',
-        'plugins.php',
-        'plugin-install.php',
-        'users.php',
-        'user-new.php',
-        'options-general.php',
-        'options-writing.php',
-        'options-reading.php',
-        'options-discussion.php',
-        'options-media.php',
-        'options-permalink.php',
-        'options-privacy.php',
-        'update-core.php',
-        'about.php',
-        'credits.php',
-        'freedoms.php',
-        'privacy.php',
-    );
-    if ( in_array( $pagenow, $blocked_pages, true ) ) {
-        wp_safe_redirect( admin_url( 'index.php' ) );
-        exit;
-    }
-} );
+    wp_safe_redirect( home_url( '/ruang-redaksi/' ) );
+    exit;
+}, 1 );
 
 // Bersihkan Admin Bar di backend & ganti dengan tombol aksi cepat AnalisaPost untuk user redaksi
 add_action( 'admin_bar_menu', function( \WP_Admin_Bar $wp_admin_bar ): void {
