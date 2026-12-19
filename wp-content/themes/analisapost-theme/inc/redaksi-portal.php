@@ -569,6 +569,34 @@ add_filter( 'update_footer', function(): string {
     return '<span style="color:#94A3B8;font-size:11px;font-weight:600;">Portal Redaksi v2.0</span>';
 }, 99 );
 
+// Hapus Panel "Selamat Datang di WordPress" & Widget "Acara dan Berita WordPress" untuk SEMUA user (termasuk Admin)
+remove_action( 'welcome_panel', 'wp_welcome_panel' );
+add_action( 'wp_dashboard_setup', function(): void {
+    remove_meta_box( 'dashboard_primary', 'dashboard', 'side' );       // Acara & Berita WordPress
+    remove_meta_box( 'dashboard_secondary', 'dashboard', 'side' );
+    remove_meta_box( 'dashboard_quick_press', 'dashboard', 'side' );
+
+    if ( current_user_can( 'manage_options' ) ) {
+        wp_add_dashboard_widget(
+            'ap_admin_welcome_widget',
+            'Portal Manajemen AnalisaPost — PT Mata Analisa Media',
+            function(): void {
+                $nr_url    = home_url( '/ruang-redaksi/' );
+                $login_url = analisapost_get_custom_login_url();
+                $set_url   = admin_url( 'admin.php?page=analisapost-settings' );
+                echo '<div style="line-height:1.6;">';
+                echo '<p style="margin-top:0;">Selamat datang di panel Administrator <strong>AnalisaPost</strong>. Anda memiliki kendali penuh atas sistem website.</p>';
+                echo '<p><strong>URL Login Redaksi:</strong> <a href="' . esc_url( $login_url ) . '" target="_blank"><code>' . esc_html( $login_url ) . '</code></a></p>';
+                echo '<p><strong>Ruang Redaksi (Tampilan User Post Berita):</strong> <a href="' . esc_url( $nr_url ) . '" target="_blank"><code>' . esc_html( $nr_url ) . '</code></a></p>';
+                echo '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">';
+                echo '<a href="' . esc_url( $nr_url ) . '" target="_blank" class="button button-primary" style="background:#0B4D9C;border-color:#0B4D9C;">📰 Buka Ruang Redaksi</a>';
+                echo '<a href="' . esc_url( $set_url ) . '" class="button button-secondary">👤 Buat Akun Redaktur &amp; Pengaturan</a>';
+                echo '</div></div>';
+            }
+        );
+    }
+}, 99 );
+
 // Rename label menu bawaan WordPress ("Pos" -> "Berita", "Media" -> "Pustaka Foto") untuk user redaksi
 add_action( 'admin_menu', function(): void {
     if ( ! analisapost_is_redaksi_user() ) {
