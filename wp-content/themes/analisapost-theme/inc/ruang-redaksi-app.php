@@ -410,7 +410,7 @@ function analisapost_render_newsroom_app( string $tab, string $flash_ok, string 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="robots" content="noindex, nofollow">
         <title><?php echo esc_html( $page_title ); ?> — Ruang Redaksi AnalisaPost</title>
-        <link rel="icon" href="<?php echo esc_attr( analisapost_svg_favicon_data_uri() ); ?>">
+        <link rel="icon" type="image/svg+xml" href="<?php echo esc_url( analisapost_get_favicon_url() ); ?>">
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <script src="https://cdn.tailwindcss.com"></script>
         <?php if ( $tab === 'tulis' ) : ?>

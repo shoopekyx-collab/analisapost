@@ -39,8 +39,45 @@ function analisapost_is_hide_wp_login_enabled(): bool {
 }
 
 function analisapost_svg_favicon_data_uri(): string {
-    return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B4D9C'/%3E%3Ctext x='11' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='%23FFFFFF'%3EA%3C/text%3E%3Ctext x='34' y='44' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='%23EF4444'%3EP%3C/text%3E%3C/svg%3E";
+    return "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B4D9C'/%3E%3Crect x='0' y='54' width='64' height='10' rx='4' fill='%23DC2626'/%3E%3Ctext x='8' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='%23FFFFFF'%3EA%3C/text%3E%3Ctext x='33' y='42' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='%23FCA5A5'%3EP%3C/text%3E%3C/svg%3E";
 }
+
+function analisapost_get_favicon_url(): string {
+    $svg_path = get_template_directory() . '/assets/favicon.svg';
+    if ( file_exists( $svg_path ) ) {
+        return get_template_directory_uri() . '/assets/favicon.svg?v=2';
+    }
+    return analisapost_svg_favicon_data_uri();
+}
+
+// Timpa Favicon Default WordPress (termasuk /favicon.ico, Frontend, Admin & Login)
+add_filter( 'get_site_icon_url', function( string $url, int $size = 512, int $blog_id = 0 ): string {
+    if ( empty( $url ) || str_contains( $url, 'w-logo-blue' ) ) {
+        return analisapost_get_favicon_url();
+    }
+    return $url;
+}, 99, 3 );
+
+add_action( 'do_faviconico', function(): void {
+    $svg_path = get_template_directory() . '/assets/favicon.svg';
+    if ( file_exists( $svg_path ) ) {
+        status_header( 200 );
+        header( 'Content-Type: image/svg+xml; charset=utf-8' );
+        header( 'Cache-Control: public, max-age=86400' );
+        readfile( $svg_path );
+        exit;
+    }
+}, 1 );
+
+function analisapost_output_favicon_tags(): void {
+    $icon_url = analisapost_get_favicon_url();
+    echo '<link rel="icon" type="image/svg+xml" href="' . esc_url( $icon_url ) . '">' . "\n";
+    echo '<link rel="shortcut icon" type="image/svg+xml" href="' . esc_url( $icon_url ) . '">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url( $icon_url ) . '">' . "\n";
+}
+add_action( 'wp_head', 'analisapost_output_favicon_tags', 1 );
+add_action( 'admin_head', 'analisapost_output_favicon_tags', 1 );
+add_action( 'login_head', 'analisapost_output_favicon_tags', 1 );
 
 // =========================================================================
 // 2. REGISTRASI ROLE KHUSUS: REDAKTUR ANALISAPOST (HANYA POSTING & PUBLISH)
@@ -254,7 +291,7 @@ function analisapost_render_clean_404_page(): void {
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Halaman Tidak Ditemukan — AnalisaPost</title>
-        <link rel="icon" href="<?php echo esc_attr( analisapost_svg_favicon_data_uri() ); ?>">
+        <link rel="icon" type="image/svg+xml" href="<?php echo esc_url( analisapost_get_favicon_url() ); ?>">
         <style>
             body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F1F5F9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0F172A;padding:24px;}
             .box{background:#fff;border:1px solid #E2E8F0;border-radius:18px;padding:40px 32px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 40px rgba(15,23,42,.08);}
@@ -291,7 +328,7 @@ function analisapost_render_custom_login_page( string $error_msg, string $succes
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="robots" content="noindex, nofollow">
         <title>Portal Redaksi — AnalisaPost</title>
-        <link rel="icon" href="<?php echo esc_attr( analisapost_svg_favicon_data_uri() ); ?>">
+        <link rel="icon" type="image/svg+xml" href="<?php echo esc_url( analisapost_get_favicon_url() ); ?>">
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <style>
             * { box-sizing: border-box; }
@@ -744,8 +781,6 @@ add_action( 'admin_bar_menu', function( \WP_Admin_Bar $wp_admin_bar ): void {
 
 // Sembunyikan Help Tab, Screen Options, dan Update Nag untuk user redaksi
 add_action( 'admin_head', function(): void {
-    echo '<link rel="icon" href="' . esc_attr( analisapost_svg_favicon_data_uri() ) . '">' . "\n";
-
     if ( ! analisapost_is_redaksi_user() ) {
         return;
     }
